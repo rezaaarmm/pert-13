@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Web Modern</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Update Background Utama: Gradasi Modern yang Kalem */
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c084fc 100%);
+        }
+
+        .calculator-container {
+            background-color: #1e1e2f;
+            padding: 30px 25px 25px 25px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 340px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Desain Header Identitas (Nama dan NIM) */
+        .identity-header {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .identity-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .identity-header p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .screen {
+            width: 100%;
+            height: 90px;
+            background-color: #11111b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-size: 2.4rem;
+            text-align: right;
+            padding: 15px;
+            outline: none;
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        button {
+            padding: 18px;
+            border-radius: 14px;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.92);
+        }
+
+        /* Pembersihan Skema Warna Tombol Agar Lebih Kontras & Berwarna */
+        .btn-num {
+            background-color: #2d2d44;
+            color: #e2e8f0;
+        }
+
+        .btn-num:hover {
+            background-color: #3d3d5c;
+            color: #ffffff;
+        }
+
+        .btn-op {
+            background-color: #f59e0b;
+            color: #ffffff;
+        }
+
+        .btn-op:hover {
+            background-color: #d97706;
+        }
+
+        .btn-clear {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-clear:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-equal {
+            background-color: #10b981;
+            color: #ffffff;
+            grid-column: span 2;
+        }
+
+        .btn-equal:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-container">
+        <div class="identity-header">
+            <h3>A REZA MAULANA</h3>
+            <p>NIM: 221011403378</p>
+        </div>
+
+        <input type="text" class="screen" id="calc-screen" readonly placeholder="0">
+        
+        <div class="button-grid">
+            <button class="btn-clear" onclick="Calculator.clear()">C</button>
+            <button class="btn-op" onclick="Calculator.input('/')">/</button>
+            <button class="btn-op" onclick="Calculator.input('*')">×</button>
+            <button class="btn-op" onclick="Calculator.backspace()">⌫</button>
+
+            <button class="btn-num" onclick="Calculator.input('7')">7</button>
+            <button class="btn-num" onclick="Calculator.input('8')">8</button>
+            <button class="btn-num" onclick="Calculator.input('9')">9</button>
+            <button class="btn-op" onclick="Calculator.input('-')">-</button>
+
+            <button class="btn-num" onclick="Calculator.input('4')">4</button>
+            <button class="btn-num" onclick="Calculator.input('5')">5</button>
+            <button class="btn-num" onclick="Calculator.input('6')">6</button>
+            <button class="btn-op" onclick="Calculator.input('+')">+</button>
+
+            <button class="btn-num" onclick="Calculator.input('1')">1</button>
+            <button class="btn-num" onclick="Calculator.input('2')">2</button>
+            <button class="btn-num" onclick="Calculator.input('3')">3</button>
+            <button class="btn-op" onclick="Calculator.input('.')">.</button>
+
+            <button class="btn-num" style="grid-column: span 2;" onclick="Calculator.input('0')">0</button>
+            <button class="btn-equal" onclick="Calculator.calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const Calculator = {
+            // Mengambil elemen DOM layar
+            getScreen: function() {
+                return document.getElementById('calc-screen');
+            },
+
+            // Fungsi menerima input tombol
+            input: function(value) {
+                const screen = this.getScreen();
+                if (screen.value === '0' || screen.value === 'Error') {
+                    screen.value = value;
+                } else {
+                    screen.value += value;
+                }
+            },
+
+            // Fungsi membersihkan layar (Tombol C)
+            clear: function() {
+                this.getScreen().value = '';
+            },
+
+            // Fungsi menghapus satu karakter terakhir (Backspace)
+            backspace: function() {
+                const screen = this.getScreen();
+                screen.value = screen.value.slice(0, -1);
+            },
+
+            // Fungsi memproses kalkulasi matematika secara aman
+            calculate: function() {
+                const screen = this.getScreen();
+                const ekspresi = screen.value.trim();
+
+                if (ekspresi === '') return;
+
+                try {
+                    // Eksekusi string matematika dengan Function aman
+                    let hasilEkspresi = new Function('return ' + ekspresi)();
+
+                    // Mengatasi float berlebih (contoh: 0.1 + 0.2)
+                    if (hasilEkspresi % 1 !== 0) {
+                        hasilEkspresi = parseFloat(hasilEkspresi.toFixed(4));
+                    }
+
+                    screen.value = hasilEkspresi;
+                } catch (err) {
+                    screen.value = "Error";
+                    setTimeout(() => this.clear(), 1500);
+                }
+            }
+        };
+    </script>
+</body>
+</html>
